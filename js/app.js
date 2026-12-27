@@ -94,7 +94,8 @@ $('rows').innerHTML=[...LISTED].sort((a,b)=>a.name.localeCompare(b.name,'ru',{nu
 const ig=S.instagram,tg=S.telegram,url=ig?'https://ig.me/m/'+encodeURIComponent(ig):tg?'https://t.me/'+encodeURIComponent(tg):'',where=ig?'Direct':'Telegram';
 all('[data-ig]').forEach(a=>{a.hidden=!url;if(url){a.href=url;a.target='_blank';a.rel='noopener';a.textContent=(a.dataset.ig||'Написать в')+' '+where}});
 all('[data-sample]').forEach(e=>e.hidden=!S.sample);
-$('facts').innerHTML=[['Город',S.city],['Адрес',S.address||(url&&'уточни в '+where)],['Часы работы',S.hours||(url&&'уточни в '+where)],['Телефон',S.phone&&`<a href="tel:${esc(S.phone.replace(/[^+\d]/g,''))}">${esc(S.phone)}</a>`,1],['Instagram',ig&&'@'+ig],['Telegram',tg&&'@'+tg]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[2]?r[1]:esc(r[1])}</dd>`).join('');
+const link=(u,n)=>`<a href="${u+encodeURIComponent(n)}" target="_blank" rel="noopener">@${esc(n)}</a>`;
+$('facts').innerHTML=[['Город',S.city],['Адрес',S.address||(url&&'уточни в '+where)],['Часы работы',S.hours||(url&&'уточни в '+where)],['Телефон',S.phone&&`<a href="tel:${esc(S.phone.replace(/[^+\d]/g,''))}">${esc(S.phone)}</a>`,1],['Instagram',ig&&link('https://www.instagram.com/',ig),1],['Telegram',tg&&link('https://t.me/',tg),1]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[2]?r[1]:esc(r[1])}</dd>`).join('');
 const save=store.canOrder;put1('step2',save?'Оставь имя и контакт. Магазин увидит состав и сумму заказа.':`Сайт соберёт готовое сообщение. Вставь его в чат с магазином.`);
 put1('send',save?'Оформить заказ':'Собрать сообщение');$('contactbox').hidden=!save;put1('orderNote',S.orderNote);$('orderNote').hidden=!save||!S.orderNote;
 $('docklist').hidden=!LISTED.length;if(only&&!GOODS.some(g=>g.art==only[0]))only=null;if($('prod').open)$('prod').close();
