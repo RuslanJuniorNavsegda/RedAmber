@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>RedAmber</title>
+<meta name="claude:search" content="Сайт кальянного магазина RedAmber в Тирасполе: каталог кальянов, чаш, угля и аксессуаров с фильтром и поиском, перечень табачных смесей, корзина с самовывозом и доставкой. Заказ оформляется на странице. Есть админ-панель: владелец создаёт карточки товаров, меняет категории, заказы и настройки магазина. Оформлен как японский винтажный постер: крафтовая бумага, красное солнце, чёрный кальян. Интернет-магазин, витрина, лендинг.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Кальяны, чаши, уголь и аксессуары в Тирасполе. Самовывоз и доставка по городу.">
+<meta name="theme-color" content="#dcb981">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/dela-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site">
+<p id="bar" hidden></p>
+<header><div class="in">
+<a class="mark disp" href="#top"><img src="img/lotus.webp" alt="" width="58" height="35">RedAmber</a>
+<nav><a href="#catalog">Каталог</a><a href="#list" id="navlist">Табак</a><a href="#order">Как заказать</a><a href="#contacts">Контакты</a></nav>
+<a class="btn alt mig" data-ig=" " href="#contacts">Написать в Direct</a><button class="btn" id="open" type="button">Заказ<b class="cnt">0</b></button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+<div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<svg class="branch" viewBox="0 0 640 170" aria-hidden="true">
+<g fill="none" stroke="#17110d" stroke-linecap="round"><path d="M-10 60C120 45 190 90 330 62S500 40 560 66" stroke-width="9"/><path d="M190 76C230 110 250 120 300 124M330 62C370 30 400 22 440 18M80 54C100 90 120 104 150 116" stroke-width="5"/></g>
+<g id="sakura"></g>
+</svg>
+<svg class="land" viewBox="0 0 1400 760" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<path d="M560 640C720 590 850 470 935 405Q962 392 985 405Q1060 470 1140 545T1400 640V760H560Z" fill="#2d4a57"/>
+<path d="M935 405Q962 392 985 405L1046 462L1018 456L1004 488L978 452L958 496L938 458L908 474L884 450Z" fill="#f3e3c3"/>
+<path d="M0 690C180 610 330 655 500 640S800 600 960 640S1260 610 1400 580V760H0Z" fill="#59663f"/>
+<path d="M0 725C240 670 420 715 640 700S1100 660 1400 690V760H0Z" fill="#3b4630"/>
+</svg>
+<div class="in">
+<div><h1 id="heroTitle">Кальяны, уголь и аксессуары в Тирасполе</h1>
+<p id="heroText">Собери заказ на сайте. Забери его в магазине или закажи доставку по городу.</p>
+<div class="cta"><a class="btn" href="#catalog">Открыть каталог</a><a class="btn alt" data-ig href="#contacts">Написать в Direct</a></div></div>
+<div class="scene"><svg class="sun" viewBox="-245 -245 490 490" aria-hidden="true"><circle r="165" fill="#d8141c"/><g id="rays" stroke="#17110d" stroke-width="5" stroke-linecap="round"></g></svg><i class="glow" aria-hidden="true"></i><i class="sparks" aria-hidden="true"><b></b><b></b><b></b><b></b></i><img class="pipe" src="img/hookah-680.webp" srcset="img/hookah-480.webp 480w,img/hookah-680.webp 680w,img/hookah-912.webp 912w" sizes="(max-width:640px) 275px,(max-width:900px) 330px,456px" width="912" height="1280" fetchpriority="high" alt="Чёрный кальян с углями, шахта и колба сложены из букв RED AMBER"><div id="spots" role="group" aria-label="Выбрать товар по части кальяна"></div></div>
+</div>
+</section>
+
+<section id="tiles" aria-label="Категории товаров"></section>
+
+<section id="catalog"><div class="in">
+<div class="head"><h2>Каталог</h2><div class="tools"><input id="q" type="search" placeholder="Найти товар" aria-label="Поиск по каталогу"><select id="sort" aria-label="Порядок товаров"><option value="">По категориям</option><option value="up">Сначала дешевле</option><option value="down">Сначала дороже</option></select></div></div>
+<div class="tabs" id="tabs" role="group" aria-label="Категории"></div>
+<p class="sample" data-sample>Ассортимент и цены примерные, для показа.</p>
+<div id="grid"></div>
+<p id="also" hidden>Табачные и никотиновые позиции - в <a href="#list">отдельном перечне</a>.</p>
+<div id="none" hidden><p>По этому запросу товаров нет.</p><button class="btn" id="reset" type="button">Показать все товары</button></div>
+</div></section>
+
+<section id="list"><div class="in">
+<div><h2>Табачные и никотиновые смеси</h2><p id="listText"></p></div>
+<details><summary><span class="o">Показать перечень</span><span class="c">Скрыть перечень</span></summary><div id="rows"></div><p class="sample" data-sample style="margin:14px 0 0">Позиции и цены примерные, для показа.</p></details>
+</div></section>
+
+<section id="order"><div class="in">
+<h2>Как заказать</h2>
+<ol class="steps">
+<li><h3>Собери заказ</h3><p>Добавь товары из каталога и выбери, как получить.</p></li>
+<li><h3>Отправь заказ</h3><p id="step2"></p></li>
+<li><h3>Получи подтверждение</h3><p>Магазин проверит наличие, назовёт итоговую сумму и время.</p></li>
+</ol>
+<div class="ways">
+<div id="way1"><h3>Самовывоз</h3><p id="pickupText"></p></div>
+<div id="way2"><h3>Доставка</h3><p id="deliveryText"></p><p id="deliveryCost"></p></div>
+</div>
+</div></section>
+
+<section id="help"><div class="in"><div><h2>Перед покупкой</h2><p class="ask">Нет нужного ответа? Спроси магазин.</p><a class="btn alt" data-ig href="#contacts">Написать в Direct</a></div><div id="faq"></div></div></section>
+</main>
+
+<footer id="contacts"><div class="in">
+<div class="top"><div><h2>Магазин RedAmber</h2><dl id="facts"></dl><a class="btn" data-ig href="#contacts">Написать в Direct</a></div><img class="lotus" src="img/lotus-red.webp" width="730" height="446" loading="lazy" alt="Логотип RedAmber в форме лотоса"></div>
+<div class="legal"><p id="legal"></p><a href="#admin">Вход для администратора</a></div>
+</div></footer>
+<div id="dock"><a href="#catalog"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Каталог</a><a href="#list" id="docklist"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>Табак</a><a href="#contacts"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12zM12 11.5v-5M9.5 9h5"/></svg>Контакты</a><button type="button" id="open2"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Заказ</span><b class="cnt">0</b></button></div>
+</div>
+<div id="admin" hidden></div>
+
+<dialog id="cart" aria-labelledby="ct"><div class="cart">
+<div class="ctop"><h2 id="ct">Заказ</h2><button class="x" type="button" id="close" aria-label="Закрыть">×</button></div>
+<div id="empty"><p>Здесь пока пусто. Добавь товары из каталога.</p><button class="btn" id="go" type="button">Перейти в каталог</button></div>
+<ol id="prog" aria-label="Шаги заказа"><li>Товары</li><li>Контакты</li><li>Готово</li></ol>
+<form id="form" novalidate>
+<div id="s1"><div id="lines"></div><button id="clear" type="button">Очистить заказ</button><div id="need"></div></div>
+<div class="sum disp"><span>Итого</span><span id="total"></span></div>
+<div id="s2"><fieldset><legend>Как получить</legend><label><input type="radio" name="way" id="w1" value="pickup" checked>Самовывоз</label><label><input type="radio" name="way" id="w2" value="delivery">Доставка</label></fieldset>
+<p class="why" id="why" hidden>В заказе есть табачные или никотиновые смеси, поэтому доступен только самовывоз.</p>
+<label class="f" id="addrbox" hidden>Адрес в Тирасполе<input id="addr" autocomplete="street-address"></label>
+<label class="f">Имя<input id="name" autocomplete="given-name" maxlength="80"></label>
+<label class="f" id="contactbox" hidden>Телефон или ник для связи<input id="contact" maxlength="80"></label>
+<label class="f">Комментарий<textarea id="note" rows="2" placeholder="Когда удобно забрать, вопросы по товару"></textarea></label>
+<input id="site2" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="vh">
+<p class="why" id="orderNote" hidden></p></div>
+<p class="err" id="err" role="alert" hidden></p>
+<button class="btn wide" type="button" id="next">Дальше</button>
+<button class="btn wide" id="send">Собрать сообщение</button>
+<button class="btn alt wide" type="button" id="prev">К товарам</button>
+</form>
+<div id="done" hidden>
+<h3 id="okh" hidden></h3>
+<p id="okt" style="margin-bottom:12px"></p>
+<label class="f">Текст заказа<textarea id="msg" readonly></textarea></label>
+<button class="btn" type="button" id="copy">Скопировать заказ</button>
+<a class="btn alt" data-ig="Открыть" href="#contacts">Открыть Direct</a>
+<button class="btn alt" type="button" id="back">Изменить заказ</button>
+<button class="btn" type="button" id="fin" hidden>Готово</button>
+</div>
+</div></dialog>
+<dialog id="prod" aria-labelledby="pt"></dialog>
+<div id="toast" hidden><span id="tt"></span><button type="button" id="topen">Открыть</button></div><p id="live" class="vh" role="status"></p>
+<dialog id="gate" aria-labelledby="gt"><img src="img/logo.webp" alt="RedAmber"><div id="ask"><h2 id="gt">Тебе есть 18 лет?</h2><p>На сайте представлены кальяны и товары для них.</p><div class="cta"><button class="btn" id="yes" type="button">Да, есть 18</button><button class="btn alt" id="no" type="button">Нет</button></div></div><div id="deny" hidden><h2>Вход только с 18 лет</h2><p>Закрой эту страницу.</p><div class="cta"><button class="btn alt" id="oops" type="button">Нажал по ошибке</button></div></div></dialog>
+
+<script defer src="js/defaults.js"></script>
+<script defer src="js/store.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
