@@ -5,7 +5,7 @@ window.RA_DEFAULTS={
   "address": "",
   "hours": "",
   "phone": "",
-  "instagram": "redamber",
+  "instagram": "amber_shop.md",
   "telegram": "",
   "currency": "руб.",
   "sample": true,

@@ -15,7 +15,7 @@ const flower=([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72
 $('sakura').innerHTML=[[60,62,1.1],[150,116,1],[185,72,.8],[300,124,1.1],[258,84,.9],[345,60,1.2],[440,18,.9],[400,28,.7],[480,48,1],[560,66,.8],[110,88,.7],[620,150,.5],[520,130,.45],[40,150,.5]].map(flower).join('');
 
 // Экономный режим для слабых устройств и пауза анимации, когда первый экран не виден
-const root=document.documentElement,hero=document.querySelector('.hero');if(navigator.connection?.saveData||navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)root.classList.add('lite');
+const root=document.documentElement,hero=document.querySelector('.hero');if(navigator.connection?.saveData||navigator.deviceMemory<=1||navigator.deviceMemory<=2&&navigator.hardwareConcurrency<=2)root.classList.add('lite');
 if(window.IntersectionObserver)new IntersectionObserver(e=>hero.classList.toggle('rest',!e[0].isIntersecting)).observe(hero);
 
 // рисунки товаров
